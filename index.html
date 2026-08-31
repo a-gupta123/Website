@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#7ec8ea" />
+    <title>Aryan Gupta — Crossy Résumé</title>
+    <meta
+      name="description"
+      content="Hop a very lucky chicken across the road. Coins unlock chapters of Aryan Gupta’s résumé — Math + CS at Carnegie Mellon."
+    />
+    <meta property="og:title" content="Aryan Gupta — Crossy Résumé" />
+    <meta
+      property="og:description"
+      content="A Crossy Road-style portfolio. Collect coins to read experience, projects, skills, and more. The chicken cannot die."
+    />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Crossy Road style game world"></canvas>
+
+    <div id="hud" hidden>
+      <div class="hud-left">
+        <p class="hud-brand">Aryan Gupta</p>
+        <p class="hud-lives">Lives <span>∞</span> · cannot die</p>
+      </div>
+      <div class="hud-center">
+        <p class="hud-score">Hop <span id="score">0</span></p>
+      </div>
+      <div class="hud-right">
+        <button type="button" id="mute-btn" class="icon-btn" aria-label="Mute sound">
+          Sound on
+        </button>
+        <button type="button" id="resume-btn" class="text-btn">Résumé</button>
+      </div>
+    </div>
+
+    <aside id="dossier" class="dossier" hidden>
+      <p class="dossier-kicker">Coins collected</p>
+      <ol id="dossier-list"></ol>
+    </aside>
+
+    <p id="toast" class="toast" hidden></p>
+
+    <div id="dpad" class="dpad" hidden>
+      <button type="button" class="pad-up" data-dir="up" aria-label="Hop forward">↑</button>
+      <button type="button" class="pad-left" data-dir="left" aria-label="Hop left">←</button>
+      <button type="button" class="pad-down" data-dir="down" aria-label="Hop back">↓</button>
+      <button type="button" class="pad-right" data-dir="right" aria-label="Hop right">→</button>
+    </div>
+
+    <section id="start-screen" class="overlay">
+      <div class="card start-card">
+        <p class="kicker">Portfolio · Immortal Mode</p>
+        <h1>Crossy Résumé</h1>
+        <p class="lede">
+          Help the chicken hop through traffic. Each gold coin opens a chapter of
+          <strong>Aryan Gupta</strong>’s résumé.
+        </p>
+        <ul class="rules">
+          <li>Arrow keys, WASD, or swipe to hop</li>
+          <li>Cars and water bounce you back — you never lose</li>
+          <li>Recruiters can skip straight to the résumé</li>
+        </ul>
+        <div class="actions">
+          <button type="button" id="play-btn" class="primary">Hop in</button>
+          <button type="button" id="skip-btn" class="ghost">Skip to résumé</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel" class="overlay" hidden>
+      <div class="card panel-card" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <button type="button" id="panel-close" class="icon-btn close-btn" aria-label="Close">
+          Close
+        </button>
+        <p id="panel-kicker" class="kicker"></p>
+        <h2 id="panel-title"></h2>
+        <p id="panel-summary" class="lede"></p>
+        <div id="panel-body"></div>
+        <div class="actions">
+          <button type="button" id="panel-continue" class="primary">Keep hopping</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="js/game.js"></script>
+  </body>
+</html>
